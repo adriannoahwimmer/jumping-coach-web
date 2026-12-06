@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jumping Coach · measure your jump from a video</title>
+  <meta name="description" content="Measure your jump height and joint angles from a video. The video is analysed on your own device and never uploaded.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Jumping Coach</div>
+    <div class="claim">Jump height and joint angles from a video. <b>Your video stays on your device</b>: it is analysed here in the browser and never uploaded.</div>
+  </header>
+
+  <main>
+    <section class="card setup">
+      <h2><span class="num">1</span> You</h2>
+      <form id="profile" class="fields" autocomplete="off">
+        <label>Body height <span class="input"><input type="number" id="height" min="100" max="250" step="1" inputmode="numeric" placeholder="e.g. 183"> cm</span></label>
+        <label>Standing reach by tape <span class="optional">optional</span>
+          <span class="input"><input type="number" id="tape" min="120" max="330" step="0.5" inputmode="decimal" placeholder="e.g. 240"> cm</span></label>
+      </form>
+      <p class="hint">The body height is the ruler in the picture. With a tape-measured standing reach (stand flat at a wall, one hand
+        stretched up, fingertips above the floor) the height at the hand is exact for you. Both are kept only on this device.</p>
+      <div class="stored" id="stored" hidden></div>
+    </section>
+
+    <section class="card setup">
+      <h2><span class="num">2</span> Video</h2>
+      <div class="pick">
+        <button class="primary big" id="choose">Choose a video</button>
+        <input type="file" id="file" accept="video/*" hidden>
+        <span class="muted" id="file-name"></span>
+      </div>
+      <details class="howto" open>
+        <summary>How to film it</summary>
+        <ol>
+          <li><b>From the side</b>, phone steady at about hip height (leaned against something or on a tripod), 3–4 m away.
+            Hold the phone <b>upright</b> so the raised hand at the top of the jump stays in the picture.</li>
+          <li>Stand where you will jump, <b>flat on both feet</b>: first <b>stand tall with the arms down</b> for 2 seconds, then
+            <b>stretch one hand up as high as you can</b> and hold for 2 seconds. That is your standing reach.</li>
+          <li><b>Jump</b> (from standing or with a short run-up across the picture, not towards the phone) and <b>reach up with one hand</b> at the top.
+            Land with straight legs.</li>
+          <li>Normal speed, no slow motion. 60 pictures per second is better than 30 if your phone offers it.</li>
+        </ol>
+        <p class="hint">Without the standing reach only the height from the flight time and the angles are measured. A standing reach
+          filmed once is kept on this device for your later videos, as long as you jump at the same distance from the phone.</p>
+      </details>
+      <div class="progress-box" id="progress" hidden>
+        <div class="stage"><span id="stage">Loading…</span> <span class="muted" id="percent"></span></div>
+        <div class="bar"><div id="bar"></div></div>
+        <div class="muted small">This runs on your device. On a phone it can take a minute.</div>
+      </div>
+      <div class="error" id="error" hidden></div>
+    </section>
+
+    <section id="result"></section>
+  </main>
+
+  <footer>
+    <p>Built at the KA:IGNITE hardware hackathon 2026 (Karlsruhe) as the web version of the Jumping Coach.
+      The analysis uses Google's MediaPipe models (Apache 2.0), served from this site. No video, picture or number leaves your device;
+      body height, tape reach and your standing reach are stored in this browser only.</p>
+    <p>The numbers are measurements in the picture, not validated against a jump mat or a force plate. <a href="https://github.com/adriannoahwimmer/jumping-coach-web">Source code</a> ·
+      <a href="https://www.mtv-basketball.de/impressum/">Impressum</a> · <a href="https://www.mtv-basketball.de/datenschutz/">Datenschutz</a></p>
+  </footer>
+
+  <script src="vendor/uplot/uPlot.iife.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
