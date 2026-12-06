@@ -30,15 +30,27 @@ async function vision() {
   return fileset;
 }
 
-/** Create a task with the graphics card, and with the processor when that fails. */
+const NETWORK = "A file of this page could not be loaded (the internet connection dropped). Check the connection and try again.";
+
+/** Create a task with the graphics card, and with the processor when that fails. A model file
+ *  that did not arrive (the connection dropped) is fetched once more. */
 async function create(Task, options) {
-  const fs = await vision();
-  try {
-    return await Task.createFromOptions(fs, { ...options, baseOptions: { ...options.baseOptions, delegate } });
-  } catch (error) {
-    if (delegate === "CPU") throw error;
-    delegate = "CPU";
-    return Task.createFromOptions(fs, { ...options, baseOptions: { ...options.baseOptions, delegate } });
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const fs = await vision();
+      try {
+        return await Task.createFromOptions(fs, { ...options, baseOptions: { ...options.baseOptions, delegate } });
+      } catch (error) {
+        if (delegate === "CPU" || error instanceof Event) throw error;
+        delegate = "CPU";
+        return await Task.createFromOptions(fs, { ...options, baseOptions: { ...options.baseOptions, delegate } });
+      }
+    } catch (error) {
+      if (!(error instanceof Event) && !/fetch|network|load/i.test(String(error && error.message))) throw error;
+      fileset = null;
+      if (attempt >= 1) throw new Error(NETWORK);
+      await new Promise((r) => setTimeout(r, 1500));
+    }
   }
 }
 

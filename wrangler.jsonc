@@ -1,0 +1,17 @@
+// Cloudflare: the site is a Worker that only serves the static files in dist/ (no code runs on the server).
+// Deploy: npm run deploy  (builds dist/ with tools/build.mjs, then wrangler deploy)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jumping-coach",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "jumpingcoach.mtv-basketball.de", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}

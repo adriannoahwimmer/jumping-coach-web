@@ -87,7 +87,9 @@ async function analyseFile(file) {
     console.error(error);
     $("#progress").hidden = true;
     $("#error").hidden = false;
-    $("#error").textContent = `This video could not be analysed: ${error && error.message ? error.message : error}`;
+    const text = error instanceof Event ? "a file of this page could not be loaded (the internet connection dropped). Try again."
+      : error && error.message ? error.message : String(error);
+    $("#error").textContent = `This video could not be analysed: ${text}`;
   } finally {
     $("#choose").disabled = false;
   }
